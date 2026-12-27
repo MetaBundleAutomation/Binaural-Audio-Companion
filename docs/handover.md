@@ -1,3 +1,32 @@
+## 27 December 2026: New voices for box breathing and body scan
+
+**Finished**
+- Box breathing and body scan now offer only Emily (default) and Bruce (ElevenLabs).
+- Settings and usage counts show the new names.
+- Fixed: the body scan voice choice is now remembered after a reload.
+- New recordings matched in loudness to about the old level.
+- Tested locally, build passed, pushed to main (commit 1590c65).
+
+**In progress / to check**
+- Check crux.metabundle.ai shows the new voices and both play.
+- Cancel the ElevenLabs plan if no longer needed, and delete the `crux-voices` key.
+
+**What didn't work at first**
+- Box breathing opening was too long and Emily sounded rushed, then rose in pitch. Fixed with an earlier start, slower speed and "..." after "We'll begin in".
+- New recordings came out much quieter than the old ones. They were made louder afterwards.
+
+**Things to know**
+- Work in `/home/les/dev/binaural-audio-companion-josh-main`.
+- `scripts/make-voices.mjs` makes the recordings; words are in `scripts/CRUX voice scripts.txt`.
+- Re-running it replaces the recordings with QUIET versions. They need loudness matching again.
+- In the code, `sarah` means Emily in box breathing, and `john` means Bruce (both screens).
+- The old voice recordings are still in `public/audio`.
+
+**Next**
+- The coherence breathing settings also look like they aren't remembered after a reload. Check and fix.
+
+
+
 ## 17 October 2026
 
 ### Finished
