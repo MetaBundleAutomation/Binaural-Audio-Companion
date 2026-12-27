@@ -277,16 +277,11 @@ export default function SettingsPage() {
                   description="Choose which voice guides your box breathing session."
                 />
                 <SegmentedControl
-                  options={["john", "sarah", "default", "julie"] as const}
+                  options={["sarah", "john"] as const}
                   value={prefs.boxBreathingVoice}
                   onChange={v => set("boxBreathingVoice", v)}
                   className="grid grid-cols-2 gap-2"
-                  formatLabel={v =>
-                    v === "sarah" ? "Sarah" :
-                    v === "john"  ? "John"  :
-                    v === "julie" ? "Julie" :
-                    "Les"
-                  }
+                  formatLabel={v => v === "sarah" ? "Emily" : "Bruce"}
                 />
               </Card>
 
@@ -365,10 +360,10 @@ export default function SettingsPage() {
                   description="Choose which voice guides your body scan session."
                 />
                 <SegmentedControl
-                  options={["john", "emily"] as const}
+                  options={["emily", "john"] as const}
                   value={prefs.bodyScanNarrator}
                   onChange={v => set("bodyScanNarrator", v)}
-                  formatLabel={v => v === "john" ? "Ben" : "Jane"}
+                  formatLabel={v => v === "john" ? "Bruce" : "Emily"}
                 />
               </Card>
 

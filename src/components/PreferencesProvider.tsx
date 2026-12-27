@@ -42,7 +42,13 @@ function validatePref<K extends keyof Preferences>(
         : undefined;
 
     case "boxBreathingVoice":
-      return (["default", "sarah", "john", "julie"] as const).includes(value as never)
+      return (["sarah", "john"] as const).includes(value as never)
+        ? value as Preferences[K]
+        : undefined;
+
+    // Without this the saved narrator is forgotten on reload.
+    case "bodyScanNarrator":
+      return (["john", "emily"] as const).includes(value as never)
         ? value as Preferences[K]
         : undefined;
 

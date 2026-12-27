@@ -13,7 +13,7 @@ export interface Preferences {
   defaultNoiseId:   string | null;
   defaultVolume:    number;          // 0–100, default 30
   launchScreen:         "home" | "player" | "noise" | "box-breathing" | "body-scan";
-  boxBreathingVoice:    "default" | "sarah" | "john" | "julie";
+  boxBreathingVoice:    "sarah" | "john";
   boxBreathingVoiceEnabled: boolean;
   coherencePreset:      "gentle" | "balanced" | "deeper";
   coherenceBreaths:     6 | 10 | 15;
@@ -44,7 +44,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   coherenceBreaths:     6,
   coherenceChimeEnabled: true,
   coherenceToneType:    "chime" as const,
-  bodyScanNarrator:     "john" as const,
+  bodyScanNarrator:     "emily" as const,
   favouriteBeats:   [],
   favouriteNoises:  [],
   brightness:         "default",

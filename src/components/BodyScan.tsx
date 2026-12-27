@@ -13,8 +13,8 @@ type SessionStatus = "idle" | "playing" | "paused" | "complete";
 // ─── Narrator registry ────────────────────────────────────────────────────────
 
 const NARRATORS: Record<Narrator, { label: string; src: string; totalS: number }> = {
-  john:  { label: "Ben",  src: "/audio/ben_body_scan.mp3",  totalS: 907 }, // ~15:07 (placeholder — tell me the real length)
-  emily: { label: "Jane", src: "/audio/jane_body_scan.mp3", totalS: 881 }, // ~14:41 (placeholder — tell me the real length)
+  emily: { label: "Emily", src: "/audio/emily_body_scan_v2.mp3", totalS: 774 }, // 12:54
+  john:  { label: "Bruce", src: "/audio/bruce_body_scan_v2.mp3", totalS: 714 }, // 11:54
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -56,7 +56,7 @@ export default function BodyScan({
   const [canPlayVideo, setCanPlayVideo] = useState(false);
 
   // ── Derived ────────────────────────────────────────────────────────────────
-  const narrator    = isHydrated ? (prefs.bodyScanNarrator ?? "john") : "john";
+  const narrator    = isHydrated ? (prefs.bodyScanNarrator ?? "emily") : "emily";
   const totalS      = audioDuration || NARRATORS[narrator].totalS;
   const progressPct = totalS > 0 ? Math.min(100, (elapsed / totalS) * 100) : 0;
   const isActive    = status === "playing" || status === "paused";
@@ -364,7 +364,7 @@ export default function BodyScan({
                 aria-label="Narrator"
                 className="flex gap-2"
               >
-                {(["john", "emily"] as const).map((n) => (
+                {(["emily", "john"] as const).map((n) => (
                   <button
                     key={n}
                     onClick={() => set("bodyScanNarrator", n)}
