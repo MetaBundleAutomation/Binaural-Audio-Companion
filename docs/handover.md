@@ -1,3 +1,28 @@
+## 30 December 2026: Bruce sounds American in places
+
+**Finished**
+- `scripts/fix-voice.mjs`: a listening page for all 72 of Bruce's lines, and a way to redo only the bad ones.
+- `scripts/make-voices.mjs` now writes drafts to `voice-check/`, sends the lines around each line, and refuses a Bruce voice not labelled Australian.
+- Tested with a stand-in for ElevenLabs, not the real one.
+
+- Bruce's body scan is repaired from the first recording, on the branch `fix/bruce-australian-accent`: gentle pauses added in 12 lines, "tongue" replaced, the lines that jumped up in pitch lowered, loudness evened. It is `bruce_body_scan_v3.mp3`, made by `scripts/repair-bruce.py` at no cost.
+
+**In progress**
+- Bruce is now called **Tom** in the app (Les's choice). File names, scripts, ElevenLabs and usage tracking still say Bruce, so his past counts aren't split.
+- Not live yet. Les listened and still hears a slight American twang and a voice change at "Close your eyes", but chose to keep it for now.
+- Bruce may still have some American sounds. Text to speech has no accent setting, so that can't be repaired. Les will sort out the voice later.
+- For later: a real Australian reads `docs/bruce-reading-script.html`, and either that recording is used as it is or ElevenLabs' Voice Changer turns it into Bruce. Try one minute first. The reader must agree. Uploads can be 5 minutes at most.
+- Ben is a computer voice, and Les's own "hold" sounds too harsh, so neither suits.
+- Box breathing hasn't changed.
+
+**What didn't work**
+- Remaking the whole scan (`pick 1 64`): steadier, but Les heard American words in 8 of the first 18 lines. Test the accent on one minute before paying for a full recording.
+- Reading long passages in one go (`full`): the pace changed between passages.
+- Slowing the audio afterwards: rubberband sounded like a bathroom, and stretching each line differently made neighbouring lines sound like different voices.
+
+**Things to know**
+- ElevenLabs is only needed if Les wants the Voice Changer later.
+
 ## 27 December 2026: New voices for box breathing and body scan
 
 **Finished**

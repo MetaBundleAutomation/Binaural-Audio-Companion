@@ -69,7 +69,7 @@ const ITEM_LABELS: Record<string, string> = {
   john: "John's voice",
   julie: "Julie's voice",
   emily: "Emily's voice",
-  bruce: "Bruce's voice",
+  bruce: "Tom's voice",
   "no-voice": "No voice",
   gentle: "Gentle",
   balanced: "Balanced",
