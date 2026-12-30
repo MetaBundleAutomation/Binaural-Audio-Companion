@@ -281,7 +281,7 @@ export default function SettingsPage() {
                   value={prefs.boxBreathingVoice}
                   onChange={v => set("boxBreathingVoice", v)}
                   className="grid grid-cols-2 gap-2"
-                  formatLabel={v => v === "sarah" ? "Emily" : "Tom"}
+                  formatLabel={v => v === "sarah" ? "Emily" : "John"}
                 />
               </Card>
 
@@ -363,7 +363,7 @@ export default function SettingsPage() {
                   options={["emily", "john"] as const}
                   value={prefs.bodyScanNarrator}
                   onChange={v => set("bodyScanNarrator", v)}
-                  formatLabel={v => v === "john" ? "Tom" : "Emily"}
+                  formatLabel={v => v === "john" ? "Ben" : "Emily"}
                 />
               </Card>
 

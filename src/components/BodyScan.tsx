@@ -12,11 +12,10 @@ type SessionStatus = "idle" | "playing" | "paused" | "complete";
 
 // ─── Narrator registry ────────────────────────────────────────────────────────
 
-// "Tom" is the ElevenLabs voice Bruce. Usage is still counted as "Bruce" (trackAs) so his
-// numbers stay together.
-const NARRATORS: Record<Narrator, { label: string; trackAs: string; src: string; totalS: number }> = {
-  emily: { label: "Emily", trackAs: "Emily", src: "/audio/emily_body_scan_v2.mp3", totalS: 774 }, // 12:54
-  john:  { label: "Tom",   trackAs: "Bruce", src: "/audio/bruce_body_scan_v3.mp3", totalS: 727 }, // 12:07
+// The label is also the name usage is counted under.
+const NARRATORS: Record<Narrator, { label: string; src: string; totalS: number }> = {
+  emily: { label: "Emily", src: "/audio/emily_body_scan_v2.mp3", totalS: 774 }, // 12:54
+  john:  { label: "Ben",   src: "/audio/ben_body_scan.mp3",      totalS: 646 }, // 10:46
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -62,7 +61,7 @@ export default function BodyScan({
   const totalS      = audioDuration || NARRATORS[narrator].totalS;
   const progressPct = totalS > 0 ? Math.min(100, (elapsed / totalS) * 100) : 0;
   const isActive    = status === "playing" || status === "paused";
-  useToolTracking("body-scan", NARRATORS[narrator].trackAs, status === "playing");
+  useToolTracking("body-scan", NARRATORS[narrator].label, status === "playing");
   const showControls = status !== "playing" || isControlsVisible;
 
   // ── Video capability detection (no shared hook — done inline like other components) ──

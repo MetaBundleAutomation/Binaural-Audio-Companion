@@ -236,8 +236,8 @@ export default function BrainScience() {
             </Punchline>
             <TellMeMore>
               <p>
-                The research is consistent across study after study: alarm up,
-                supervisor down. They move in opposite directions.
+                Most studies find the same pattern: alarm up, supervisor down.
+                They tend to move in opposite directions.
               </p>
               <p>
                 So the one part of you that could talk you down is offline at the
@@ -266,9 +266,8 @@ export default function BrainScience() {
             </Punchline>
             <TellMeMore>
               <p>
-                Studies keep finding this, in veterans and in civilians alike.
-                It&apos;s one of the most consistent findings in the field and
-                almost nobody mentions it.
+                Studies keep finding this, in veterans and in civilians alike,
+                and almost nobody mentions it.
               </p>
               <p>
                 Worth being straight: the studies disagree on exactly how

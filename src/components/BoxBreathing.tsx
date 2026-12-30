@@ -37,9 +37,9 @@ const SEG_GAP      = 0.04;
 
 /** Per-voice config: audio source URL and the timestamp where "Inhale" is spoken (measured with ffmpeg). */
 const VOICE_CONFIG: Record<"sarah" | "john", { src: string; introEndS: number }> = {
-  // Keys are the old names so saved choices still work.
+  // "sarah" is an old name, kept so saved choices still work.
   sarah: { src: "/audio/box-breathing-emily.mp3", introEndS: 12.579 }, // Emily
-  john:  { src: "/audio/box-breathing-bruce.mp3", introEndS: 12.579 }, // Tom (ElevenLabs voice: Bruce)
+  john:  { src: "/audio/box-breathing-john-v3.mp3", introEndS: 12.579 },
 };
 
 // Animation always opens on Inhale (index 0) — "Inhale" is spoken at
@@ -170,7 +170,7 @@ export default function BoxBreathing({
   useToolTracking(
     "box-breathing",
     prefs.boxBreathingVoiceEnabled
-      ? prefs.boxBreathingVoice === "sarah" ? "emily" : "bruce"
+      ? prefs.boxBreathingVoice === "sarah" ? "emily" : "john"
       : "no-voice",
     status === "intro" || status === "running",
   );
@@ -741,7 +741,7 @@ export default function BoxBreathing({
                       : "border-[var(--border-color)] bg-[var(--background-light)] text-[var(--text-secondary)] hover:border-[var(--primary)]"
                   }`}
                 >
-                  {v === "sarah" ? "Emily" : "Tom"}
+                  {v === "sarah" ? "Emily" : "John"}
                 </button>
               ))}
             </div>
