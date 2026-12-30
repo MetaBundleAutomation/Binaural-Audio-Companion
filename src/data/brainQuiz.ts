@@ -129,7 +129,7 @@ export const BRAIN_QUIZ: QuizQuestion[] = [
         text: "…the supervisor works harder to make up for it.",
         correct: false,
         feedback:
-          "Here's the cruel part: they move in opposite directions. Alarm up, supervisor down — study after study.",
+          "Here's the cruel part: they tend to move in opposite directions. Most studies find the same pattern: alarm up, supervisor down.",
       },
       {
         id: "q4b",
@@ -182,7 +182,7 @@ export const BRAIN_QUIZ: QuizQuestion[] = [
         text: "It only shows up in veterans, not civilians.",
         correct: false,
         feedback:
-          "Studies keep finding this in veterans and civilians alike. It's one of the most consistent findings in the field.",
+          "Studies keep finding this, in veterans and in civilians alike.",
       },
     ],
   },

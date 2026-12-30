@@ -33,7 +33,7 @@ export const BRAIN_PARTS: BrainPart[] = [
     realName: "Hippocampus",
     job: "Stamps memories with a date and a place, so you know that was then.",
     where:
-      "Just behind the alarm and a little lower, curled around it. Same depth — about level with your ear.",
+      "Starts just behind the alarm and curves backwards from there, like a seahorse's tail. Same depth — about level with your ear.",
     color: "#4BA8BD",
     pos: { x: 61.1, y: 52.1 },
     partNumber: "03",
