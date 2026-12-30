@@ -1,25 +1,17 @@
 // Makes the CRUX voice recordings with ElevenLabs.
 //   node scripts/make-voices.mjs box    (box breathing, short test)
 //   node scripts/make-voices.mjs body   (body scan, long)
+//
+// Recordings go in voice-check/, never straight into the app. Before one is used:
+// listen to every line (scripts/fix-voice.mjs makes the page) and match the loudness.
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
+import { api, findVoice, BOX, bodyLines, spoken, MODEL, SPEEDS } from "./voice-api.mjs";
 
 const VOICES = ["Emily", "Bruce"];
-const SPEEDS = { Emily: 0.8, Bruce: 0.9 }; // 1 is normal, lower is slower
-const key = fs.readFileSync(".env.local", "utf8").match(/^ELEVENLABS_API_KEY=(.+)$/m)?.[1].trim();
-if (!key) throw new Error("No ELEVENLABS_API_KEY line found in .env.local");
-
-async function api(url, body) {
-  const res = await fetch("https://api.elevenlabs.io" + url, {
-    method: body ? "POST" : "GET",
-    headers: { "xi-api-key": key, "content-type": "application/json" },
-    body: body && JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`ElevenLabs said ${res.status}: ${await res.text()}`);
-  return res;
-}
+const OUT = "voice-check";
+fs.mkdirSync(path.join(OUT, "saved"), { recursive: true });
 
 // Keep only the sound frames of an mp3 (drops labels that would upset joining).
 function frames(buf) {
@@ -43,13 +35,20 @@ const silent = Buffer.alloc(417);
 silent.set([0xff, 0xfb, 0x90, 0xc4]);
 
 // Each line is saved after it's made, so running again doesn't use more credits.
-async function speak(voiceId, text, speed) {
-  const id = crypto.createHash("md5").update(voiceId + text + (speed === 0.9 ? "" : speed)).digest("hex");
-  const file = path.join(os.tmpdir(), `crux-${id}.mp3`);
+// The lines before and after are sent too, so a short line isn't read with no context.
+async function speak(voiceId, lines, i, speed) {
+  const text = lines[i][1];
+  const plain = (t) => t?.replace(/<break[^>]*> /g, "");
+  const previous_text = plain(lines[i - 1]?.[1]);
+  const next_text = plain(lines[i + 1]?.[1]);
+  const id = crypto.createHash("md5").update(JSON.stringify([voiceId, text, previous_text, next_text, speed, MODEL])).digest("hex");
+  const file = path.join(OUT, "saved", `${id}.mp3`);
   if (!fs.existsSync(file)) {
     const res = await api(`/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
       text,
-      model_id: "eleven_multilingual_v2",
+      previous_text,
+      next_text,
+      model_id: MODEL,
       voice_settings: { stability: 0.7, similarity_boost: 0.75, speed },
     });
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
@@ -57,49 +56,34 @@ async function speak(voiceId, text, speed) {
   return frames(fs.readFileSync(file));
 }
 
-// Box breathing: each cue starts at the same second as the old recordings.
-const BOX = [
-  [0, "Let's do some box breathing together. Breathe in through your nose, out through your mouth. We'll begin in..."],
-  [7.83, "Three."], [10.05, "Two."], [11.51, "One."],
-  [12.58, "Inhale."], [16.58, "Hold."], [20.58, "Exhale."], [24.58, "Hold."],
-];
-
-// Body scan: reads "(pause N seconds)" then the words, from the script file.
-function bodyLines() {
-  const text = fs.readFileSync("scripts/CRUX voice scripts.txt", "utf8");
-  const section = text.split("BOX BREATHING")[0];
-  return [...section.matchAll(/\(pause (\d+) seconds\)\r?\n(.+)/g)].map((m) => [Number(m[1]), m[2].trim()]);
-}
-
 const mode = process.argv[2];
 if (mode !== "box" && mode !== "body") throw new Error("Add box or body to the end of the command");
 
-const all = (await (await api("/v1/voices")).json()).voices;
 for (const name of VOICES) {
-  const voice = all.find((v) => v.name.startsWith(name));
-  if (!voice) throw new Error(`Couldn't find ${name} in My Voices`);
+  const voice = await findVoice(name);
   const out = [];
   const now = () => out.length * FRAME_S;
   const quietUntil = (s) => { while (now() + FRAME_S / 2 < s) out.push(silent); };
 
   if (mode === "box") {
-    for (const [start, text] of BOX) {
+    for (const [i, [start, text]] of BOX.entries()) {
       if (now() > start + 0.1) console.log(`Warning: ${name} is running late before "${text}"`);
       quietUntil(start);
-      out.push(...(await speak(voice.voice_id, text, SPEEDS[name])));
+      out.push(...(await speak(voice.voice_id, BOX, i, SPEEDS[name])));
     }
     quietUntil(28.63);
   } else {
-    for (const [pause, text] of bodyLines()) {
+    const lines = bodyLines().map(([pause, text]) => [pause, spoken(text)]);
+    for (const [i, [pause]] of lines.entries()) {
       quietUntil(now() + pause);
-      out.push(...(await speak(voice.voice_id, text, SPEEDS[name])));
+      out.push(...(await speak(voice.voice_id, lines, i, SPEEDS[name])));
       process.stdout.write(".");
     }
   }
 
   const file = mode === "box"
-    ? `public/audio/box-breathing-${name.toLowerCase()}.mp3`
-    : `public/audio/${name.toLowerCase()}_body_scan_v2.mp3`;
+    ? `${OUT}/box-breathing-${name.toLowerCase()}.mp3`
+    : `${OUT}/${name.toLowerCase()}_body_scan_v2.mp3`;
   fs.writeFileSync(file, Buffer.concat(out));
   console.log(`\nMade ${file} (${Math.round(now())} seconds)`);
 }

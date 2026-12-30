@@ -44,7 +44,7 @@ const ITEM_NAMES: Record<string, string> = {
   john: "John",
   julie: "Julie",
   emily: "Emily",
-  bruce: "Bruce",
+  bruce: "Tom",
   "no-voice": "no voice",
   gentle: "Gentle",
   balanced: "Balanced",

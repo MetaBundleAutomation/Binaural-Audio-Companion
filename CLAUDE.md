@@ -26,3 +26,14 @@ To avoid serving stale assets in production:
   `box-breathing-les.mp3?v=2` does). A brand-new URL can never be served from an old
   cache. (Code/CSS get this automatically via Next's content-hashed
   `/_next/static/` filenames.)
+
+## Voice recordings
+
+- The app calls this voice **Tom**; files, scripts, ElevenLabs and usage tracking say Bruce.
+- Bruce must sound 100% Australian. `scripts/voice-api.mjs` refuses his voice if
+  ElevenLabs doesn't label it Australian, but the label doesn't prove each line is right.
+- **No new or changed voice recording goes in the app until Les has listened to every
+  line and said it's right.** Claude can't judge an accent by itself.
+- Drafts go in `voice-check/` (not in git). To fix single lines, see the top of
+  `scripts/fix-voice.mjs`; don't remake a whole recording for a few bad lines.
+- A changed recording needs a new filename (see Caching conventions).

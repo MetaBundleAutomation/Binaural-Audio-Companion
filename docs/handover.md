@@ -1,3 +1,57 @@
+## 30 December 2026: Bruce sounds American in places
+
+**Finished**
+- `scripts/fix-voice.mjs`: a listening page for all 72 of Bruce's lines, and a way to redo only the bad ones.
+- `scripts/make-voices.mjs` now writes drafts to `voice-check/`, sends the lines around each line, and refuses a Bruce voice not labelled Australian.
+- Tested with a stand-in for ElevenLabs, not the real one.
+
+- Bruce's body scan is repaired from the first recording, on the branch `fix/bruce-australian-accent`: gentle pauses added in 12 lines, "tongue" replaced, the lines that jumped up in pitch lowered, loudness evened. It is `bruce_body_scan_v3.mp3`, made by `scripts/repair-bruce.py` at no cost.
+
+**In progress**
+- Bruce is now called **Tom** in the app (Les's choice). File names, scripts, ElevenLabs and usage tracking still say Bruce, so his past counts aren't split.
+- Not live yet. Les listened and still hears a slight American twang and a voice change at "Close your eyes", but chose to keep it for now.
+- Bruce may still have some American sounds. Text to speech has no accent setting, so that can't be repaired. Les will sort out the voice later.
+- For later: a real Australian reads `docs/bruce-reading-script.html`, and either that recording is used as it is or ElevenLabs' Voice Changer turns it into Bruce. Try one minute first. The reader must agree. Uploads can be 5 minutes at most.
+- Ben is a computer voice, and Les's own "hold" sounds too harsh, so neither suits.
+- Box breathing hasn't changed.
+
+**What didn't work**
+- Remaking the whole scan (`pick 1 64`): steadier, but Les heard American words in 8 of the first 18 lines. Test the accent on one minute before paying for a full recording.
+- Reading long passages in one go (`full`): the pace changed between passages.
+- Slowing the audio afterwards: rubberband sounded like a bathroom, and stretching each line differently made neighbouring lines sound like different voices.
+
+**Things to know**
+- ElevenLabs is only needed if Les wants the Voice Changer later.
+
+## 27 December 2026: New voices for box breathing and body scan
+
+**Finished**
+- Box breathing and body scan now offer only Emily (default) and Bruce (ElevenLabs).
+- Settings and usage counts show the new names.
+- Fixed: the body scan voice choice is now remembered after a reload.
+- New recordings matched in loudness to about the old level.
+- Tested locally, build passed, pushed to main (commit 1590c65).
+
+**In progress / to check**
+- Check crux.metabundle.ai shows the new voices and both play.
+- Cancel the ElevenLabs plan if no longer needed, and delete the `crux-voices` key.
+
+**What didn't work at first**
+- Box breathing opening was too long and Emily sounded rushed, then rose in pitch. Fixed with an earlier start, slower speed and "..." after "We'll begin in".
+- New recordings came out much quieter than the old ones. They were made louder afterwards.
+
+**Things to know**
+- Work in `/home/les/dev/binaural-audio-companion-josh-main`.
+- `scripts/make-voices.mjs` makes the recordings; words are in `scripts/CRUX voice scripts.txt`.
+- Re-running it replaces the recordings with QUIET versions. They need loudness matching again.
+- In the code, `sarah` means Emily in box breathing, and `john` means Bruce (both screens).
+- The old voice recordings are still in `public/audio`.
+
+**Next**
+- The coherence breathing settings also look like they aren't remembered after a reload. Check and fix.
+
+
+
 ## 17 October 2026
 
 ### Finished

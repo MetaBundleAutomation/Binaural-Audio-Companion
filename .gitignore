@@ -50,3 +50,6 @@ next-env.d.ts
 # gentle-waves-on-tropical-beach-loop.mp4 is generated from this; keep the heavy
 # 2.56 GB original locally but never commit it (exceeds GitHub's 100 MB limit).
 /public/video/gentle-waves-on-tropical-beach.mp4
+
+# Voice drafts and the listening page (made by scripts/fix-voice.mjs)
+/voice-check/
